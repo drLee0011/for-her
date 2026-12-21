@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>for Ashika &lt;3</title>
+<meta name="claude:search" content="A personal long-distance birthday page that stays behind a countdown until midnight, then plays a flight animation between two cities before opening onto a burgundy scrapbook of photos with compliments, a section about missing someone, reasons she is special, a cake with candles to blow out, a letter, a poem and open-when notes. Falling petals react to scrolling and touch. A digital birthday card or love letter website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&family=Parisienne&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bur:#5a0f24;--wine:#3f0a19;--deep:#24050e;--rose:#f2b8c6;--blush:#f9dde3;--gold:#e8b04a;--cream:#fff3ea;--disp:'Playfair Display',Georgia,serif;--script:'Parisienne','Snell Roundhand',cursive;--hand:'Caveat','Segoe Print',cursive;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}html.locked{overflow:hidden}
+body{margin:0;background:#4a0c1e;color:var(--cream);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:600;line-height:1.08;margin:0 0 .45em}
+h2{font-size:clamp(32px,5.2vw,50px)}
+p{margin:0 0 1em;max-width:62ch}
+main{position:relative;z-index:1}
+.band{position:relative;padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.kick{color:var(--gold);font-weight:500;font-size:16px;margin-bottom:.5em}
+.btn{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--gold);color:var(--deep);font:700 16px var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--rose)}
+.btn.dark{background:var(--bur);color:var(--cream)}
+button:focus-visible,[tabindex]:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+
+<style>
+#gate{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 20%,#8a1a38,#4a0c1e 46%,#24050e);display:grid;place-items:center;text-align:center;padding:24px 20px;overflow:auto;transition:opacity .8s,visibility .8s;--cw:clamp(104px,24vw,160px)}
+#gate.gone{opacity:0;visibility:hidden}
+#gcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gate .in{position:relative;z-index:2;max-width:540px;padding-top:34px}
+#gate p{margin-inline:auto}
+#gate[data-s=wait] .open,#gate[data-s=open] .wait{display:none}
+.bunt{position:absolute;left:0;right:0;top:0;width:100%;height:clamp(48px,8vw,76px);z-index:1;pointer-events:none}
+.bunt g{transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.moonw{position:relative;width:clamp(124px,32vw,176px);aspect-ratio:1;margin:0 auto 16px;cursor:grab;touch-action:none;border:0;padding:0;background:none;display:block;border-radius:50%}
+.moonw .halo{position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,rgba(255,238,218,.42) 0,rgba(255,232,210,.16) 30%,rgba(255,220,200,.05) 48%,transparent 66%);animation:breathe 5s ease-in-out infinite alternate}
+.moonw.pulse .halo{animation:pulse .9s ease-out}
+@keyframes breathe{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}40%{opacity:1;transform:scale(1.25)}100%{opacity:.8;transform:scale(1)}}
+#moon{position:relative;display:block;width:100%;height:100%;animation:mfloat 8s ease-in-out infinite alternate}
+@keyframes mfloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.gname{font:400 clamp(52px,12vw,84px)/1 var(--script);color:var(--cream);margin:0 0 .12em}
+.cd{display:flex;justify-content:center;gap:10px;margin:20px 0 14px}
+.cd div{background:rgba(36,5,14,.6);border:1px solid #8a2340;border-radius:16px;padding:12px 6px 8px;width:76px}
+.cd b{display:block;font:600 34px/1 var(--disp);font-style:italic;color:var(--gold)}
+.cd span{font-size:13px;color:var(--rose)}
+.load{max-width:340px;margin:0 auto 12px;text-align:left}
+.load p{display:flex;justify-content:space-between;margin:0 0 6px;font-size:14px;color:var(--blush)}
+.load p b{color:var(--gold)}
+.lbar{height:10px;border-radius:99px;background:rgba(36,5,14,.7);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(242,184,198,.2)}
+.lbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c2405f,#e8b04a,#f2b8c6,#e8b04a);background-size:200% 100%;animation:shine 2.4s linear infinite;width:0}
+@keyframes shine{from{background-position:0 0}to{background-position:-200% 0}}
+.gnow{font-size:15px;color:#ecc9d2}
+#croc{position:absolute;left:max(6px,1.5vw);bottom:-4px;width:var(--cw);z-index:3;border:0;padding:0;background:none;cursor:pointer}
+#croc svg{display:block;width:100%;height:auto;animation:bob 2.6s ease-in-out infinite alternate}
+#croc.hop svg{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-3deg)}100%{transform:translateY(0)}}
+#jaw{transform-box:view-box;transform-origin:62px 140px}
+#jaw.talk{animation:talk .2s ease-in-out infinite alternate}
+@keyframes talk{from{transform:rotate(0)}to{transform:rotate(13deg)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5.5s infinite}
+.eye2 .lid{animation-delay:.05s}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+#bub{position:absolute;z-index:4;left:calc(var(--cw)*.5);bottom:calc(var(--cw)*.74);max-width:min(270px,calc(100vw - var(--cw)*.5 - 18px));background:var(--cream);color:#3f0a19;border-radius:18px 18px 18px 4px;padding:12px 15px;font:600 16.5px/1.35 var(--sans);text-align:left;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .25s,opacity .25s;min-height:46px}
+#bub.pop{transform:scale(.9);opacity:.4}
+#bub small{display:block;margin-top:4px;font:500 12.5px var(--sans);color:#7a1631}
+@media(max-width:900px){#gate{padding-bottom:calc(var(--cw)*.74 + 92px)}}
+@media(max-height:740px){#gate{--cw:96px}#gate .in{padding-top:22px}.moonw{width:100px;margin-bottom:8px}.gname{font-size:46px}.cd{margin:10px 0 10px}#gate h2{font-size:30px;margin-bottom:.25em}#gate .wait>p:nth-of-type(2){display:none}#bub{font-size:15px;padding:10px 12px}}
+@media(max-height:740px) and (max-width:900px){#gate{padding-bottom:calc(var(--cw)*.74 + 78px)}}
+</style>
+<div id="gate" data-s="wait" role="dialog" aria-modal="true" aria-labelledby="gT">
+  <canvas id="gcv" aria-hidden="true"></canvas>
+  <svg class="bunt" id="bunt" viewBox="0 0 600 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="in">
+    <button class="moonw" id="moonw" aria-label="The moon"><span class="halo"></span><canvas id="moon" width="320" height="320"></canvas></button>
+    <div class="wait">
+      <p class="gname">Ashika</p>
+      <h2 id="gT">Wait for it…</h2>
+      <p>Your surprise opens at midnight on 23 December, Chennai time. Not a minute before.</p>
+      <div class="cd" aria-live="polite">
+        <div><b id="cdD">–</b><span>days</span></div>
+        <div><b id="cdH">–</b><span>hours</span></div>
+        <div><b id="cdM">–</b><span>minutes</span></div>
+        <div><b id="cdS">–</b><span>seconds</span></div>
+      </div>
+      <div class="load"><p><span>Birthday loading…</span><b id="lpct">0%</b></p><div class="lbar"><i id="lbar"></i></div></div>
+      <p class="gnow">It's <span id="gNow">…</span> in Chennai right now.</p>
+    </div>
+    <div class="open">
+      <p class="gname">Ashika</p>
+      <h2 id="oT">It's your birthday.</h2>
+      <p id="oP">Turn your sound on. Your flight is ready.</p>
+      <button class="btn" id="enter">Take off</button>
+    </div>
+  </div>
+  <p id="bub" aria-live="polite">Ena avasaram? Un bday vara vara wait panu!</p>
+  <button id="croc" aria-label="Tap the crocodile">
+    <svg viewBox="0 0 240 190" aria-hidden="true">
+      <ellipse cx="58" cy="186" rx="78" ry="44" fill="#3f9a5c"/>
+      <path d="M-20 190C-14 160 10 140 40 134L54 190Z" fill="#2f7d4c"/>
+      <g fill="#2f7d4c"><path d="M6 156l7-13 7 13z"/><path d="M22 150l7-13 7 13z"/><path d="M38 147l6-12 6 12z"/></g>
+      <path d="M62 137L200 129L196 151L72 157Z" fill="#5a0f24"/>
+      <path d="M118 148q22-7 44 0q-22 9-44 0z" fill="#c2405f"/>
+      <g id="jaw">
+        <path d="M56 140L198 134C214 134 222 140 220 148C218 158 204 161 190 160L74 166C58 166 50 152 56 140Z" fill="#4caf6e"/>
+        <path d="M70 161L190 157C202 157 210 153 215 149C211 161 201 165 189 165L74 169Z" fill="#cfe9a8"/>
+        <g fill="#fffaf2"><path d="M92 140l5-7 5 7z"/><path d="M114 139l5-7 5 7z"/><path d="M136 138l5-7 5 7z"/><path d="M158 137l5-7 5 7z"/><path d="M180 136l5-7 5 7z"/></g>
+      </g>
+      <path d="M28 150C26 112 52 90 92 86L196 94C220 96 232 106 230 118C228 132 212 136 196 135L62 141C44 143 30 150 28 150Z" fill="#4caf6e"/>
+      <path d="M62 101C84 92 124 92 192 99C168 106 110 106 62 109Z" fill="#7fd09a" opacity=".55"/>
+      <path d="M40 140C60 136 120 134 196 133C212 133 224 128 229 120C228 132 212 137 196 137L62 143C50 144 42 145 40 140Z" fill="#2f7d4c" opacity=".7"/>
+      <g fill="#fffaf2"><path d="M96 139l5 7 5-7z"/><path d="M118 138l5 7 5-7z"/><path d="M140 137l5 7 5-7z"/><path d="M162 136l5 7 5-7z"/><path d="M184 135l5 7 5-7z"/></g>
+      <ellipse cx="214" cy="104" rx="3.6" ry="2.6" fill="#1f5a36"/><ellipse cx="223" cy="109" rx="3" ry="2.2" fill="#1f5a36"/>
+      <g fill="#3f9a5c"><circle cx="150" cy="112" r="4"/><circle cx="172" cy="117" r="3"/><circle cx="132" cy="121" r="3.4"/><circle cx="192" cy="111" r="2.6"/><circle cx="60" cy="120" r="3.6"/></g>
+      <ellipse cx="100" cy="128" rx="13" ry="7" fill="#f2b8c6" opacity=".8"/>
+      <g transform="rotate(-14 104 60)">
+        <path d="M88 63L104 13L120 63Z" fill="#e8b04a"/>
+        <path d="M92.5 50h23l2.7 8h-28.4z" fill="#7a1631"/><path d="M97.4 35h13.2l2.1 6.5h-17.4z" fill="#c2405f"/>
+        <circle cx="104" cy="12" r="6.5" fill="#f2b8c6"/>
+        <path d="M86 63Q104 70 122 63" stroke="#c2405f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="eye eye1"><circle cx="82" cy="82" r="21" fill="#4caf6e"/><circle cx="82" cy="82" r="14" fill="#fffaf2"/><g class="pupil"><circle cx="84" cy="82" r="7" fill="#24050e"/><circle cx="86.6" cy="78.8" r="2.5" fill="#fff"/></g><circle class="lid" cx="82" cy="82" r="14.6" fill="#3f9a5c"/></g>
+      <g class="eye eye2"><circle cx="126" cy="78" r="19" fill="#4caf6e"/><circle cx="126" cy="78" r="12.6" fill="#fffaf2"/><g class="pupil"><circle cx="128" cy="78" r="6.4" fill="#24050e"/><circle cx="130.4" cy="75" r="2.3" fill="#fff"/></g><circle class="lid" cx="126" cy="78" r="13.2" fill="#3f9a5c"/></g>
+    </svg>
+  </button>
+</div>
+
+<style>
+#flight{position:fixed;inset:0;z-index:70;background:linear-gradient(#14030a,#3a0918 62%,#6b1530);overflow:hidden;transition:opacity 1s}
+#flight.out{opacity:0}
+#fsvg{position:absolute;inset:0;width:100%;height:100%}
+.cl{position:absolute;height:60px;border-radius:60px;background:rgba(255,226,234,.07);animation:drift linear infinite}
+.cl::before,.cl::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cl::before{width:55%;height:150%;left:14%;bottom:20%}
+.cl::after{width:38%;height:120%;right:14%;bottom:30%}
+@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-60vw)}}
+#cap{position:absolute;left:0;right:0;bottom:max(12vh,90px);text-align:center;padding:0 20px;margin:0 auto;max-width:none;font:600 clamp(24px,4.4vw,40px)/1.2 var(--disp);font-style:italic;transition:opacity .5s,transform .5s}
+#cap.hide{opacity:0;transform:translateY(12px)}
+#cap.big{font:400 clamp(46px,11vw,104px)/1.05 var(--script);font-style:normal}
+#skip{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,243,234,.12);color:var(--cream);font:500 15px var(--sans);cursor:pointer}
+.pin text{font-family:var(--sans)}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
+<div id="flight" hidden aria-label="A plane flying from Dublin to Chennai">
+  <div class="cl" style="top:14%;width:200px;animation-duration:26s"></div>
+  <div class="cl" style="top:38%;width:280px;animation-duration:34s;animation-delay:-12s"></div>
+  <div class="cl" style="top:62%;width:170px;animation-duration:22s;animation-delay:-6s"></div>
+  <div class="cl" style="top:8%;width:120px;animation-duration:30s;animation-delay:-20s"></div>
+  <svg id="fsvg" aria-hidden="true"></svg>
+  <p id="cap" class="hide"></p>
+  <button id="skip">Skip</button>
+</div>
+
+<style>
+#nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(12px,env(safe-area-inset-left,0px));background:rgba(36,5,14,.86);border-bottom:1px solid rgba(242,184,198,.18);transform:translateY(-110%);transition:transform .4s}
+#nav::-webkit-scrollbar{display:none}
+#nav.on{transform:none}
+#nav button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--blush);font:500 15px var(--sans);cursor:pointer}
+#nav button:hover{background:rgba(242,184,198,.14)}
+#nav .nm{font:400 24px/1 var(--script);color:var(--gold);padding:0 12px 0 6px}
+</style>
+<nav id="nav" aria-label="Sections">
+  <button class="nm" data-go="top">Ashika</button>
+  <button data-go="moments">You</button>
+  <button data-go="miss">Missing you</button>
+  <button data-go="fun">Why you</button>
+  <button data-go="wish">Make a wish</button>
+  <button data-go="letter">Letter</button>
+  <button data-go="later">Open when</button>
+</nav>
+
+<main>
+<style>
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:clamp(70px,9vw,110px)}
+.hero .wrap{display:grid;gap:28px;align-items:center;width:100%}
+.hero h1{font:400 clamp(76px,16vw,150px)/.95 var(--script);font-style:normal;margin:.05em 0 .15em;color:var(--cream)}
+.hero .lede{font-size:clamp(18px,2.1vw,21px);color:#f6dce3;max-width:34ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:var(--rose);font-size:15px}
+.hero .meta b{color:var(--gold);font-weight:700}
+.stage{position:relative;width:min(440px,92%);aspect-ratio:.82;margin:0 auto}
+.arch{position:absolute;inset:16% 6% 0;border-radius:999px 999px 26px 26px;background:radial-gradient(circle at 50% 40%,#b8395c,#7a1631 60%,#4a0c1e);box-shadow:inset 0 0 0 2px var(--gold),0 40px 80px -30px #000}
+.arch::after{content:"";position:absolute;inset:12px;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(232,176,74,.45)}
+.stk{position:absolute;display:block;height:auto;will-change:transform}
+.flo{animation:flo 6s ease-in-out infinite alternate}
+@keyframes flo{from{translate:0 0}to{translate:0 -12px}}
+.s-main{left:4%;bottom:0;width:92%}
+.s-a{left:-4%;top:4%;width:40%;rotate:-9deg}
+.s-b{right:-5%;bottom:6%;width:48%;rotate:7deg}
+@media(min-width:900px){.s-a{left:-12%}.s-b{right:-14%}}
+.scrolly{margin-top:34px;color:var(--rose);font-size:15px;display:flex;align-items:center;gap:10px}
+.scrolly i{width:22px;height:34px;border:2px solid var(--rose);border-radius:12px;position:relative}
+.scrolly i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+body.landed .hero .rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+body.landed .hero .rise:nth-child(2){animation-delay:.12s}body.landed .hero .rise:nth-child(3){animation-delay:.24s}body.landed .hero .rise:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick rise">23 December · Happy birthday</p>
+      <h1 class="rise">Ashika</h1>
+      <p class="lede rise">To the girl who makes 8,615 km feel like the next room. Today the whole internet is yours, but this little corner is only for you.</p>
+      <div class="rise">
+        <div class="meta"><span>Dublin <b id="hD">--:--</b></span><span>Chennai <b id="hC">--:--</b></span></div>
+        <p class="scrolly"><i aria-hidden="true"></i>Scroll slowly. Every bit is for you.</p>
+      </div>
+    </div>
+    <div class="stage" data-sp="-0.06">
+      <div class="arch"></div>
+      <img class="stk s-a flo" src="img/s_p0809.webp" width="856" height="986" alt="Ashika in a cap, smiling" data-sp="0.1" style="animation-delay:-2s">
+      <img class="stk s-main" src="img/s_p0766.webp" width="814" height="986" alt="Ashika smiling">
+      <img class="stk s-b flo" src="img/s_p0782.webp" width="972" height="904" alt="Ashika sitting and looking up at the sky" data-sp="-0.1">
+    </div>
+  </div>
+</header>
+
+<style>
+.sec-head{text-align:center;margin:0 auto clamp(30px,5vw,60px)}
+.sec-head p{margin-inline:auto;color:#f3d5dd}
+.story{display:grid;gap:clamp(48px,8vw,110px)}
+.m{display:grid;gap:22px;align-items:center;margin:0}
+.pol{display:block;margin:0 auto;padding:12px 12px 0;background:#fffaf5;border:0;border-radius:4px;cursor:zoom-in;width:min(430px,88vw);box-shadow:0 30px 60px -24px #000,0 2px 0 rgba(0,0,0,.08);rotate:var(--r,-2deg);transition:rotate .4s,transform .4s}
+.pol:hover{rotate:0deg;transform:scale(1.02)}
+.pol img{display:block;width:100%;height:auto;border-radius:2px}
+.pol span{display:block;font:600 26px/1 var(--hand);color:#5a0f24;padding:12px 4px 16px;text-align:center}
+.cmp{font:600 clamp(26px,3.6vw,38px)/1.22 var(--disp);font-style:italic;margin:0 auto;max-width:18ch;text-align:center}
+.cmp::before{content:"";display:block;width:46px;height:2px;background:var(--gold);margin:0 auto 22px}
+.m.wide .pol{width:min(620px,92vw)}
+@media(min-width:900px){
+  .m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .m:nth-child(even) .pol{order:2}
+  .cmp{text-align:left;margin:0}
+  .cmp::before{margin:0 0 22px}
+  .m.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+}
+</style>
+<section class="band" id="moments">
+  <div class="wrap">
+    <div class="sec-head"><p class="kick">You, in every frame</p><h2>A few reasons my camera roll is my favourite place</h2><p>Tap any photo to see it big.</p></div>
+    <div class="story" id="story">
+      <figure class="m"><button class="pol" style="--r:-2.5deg"><img src="img/p0766.jpg" width="1125" height="1400" alt="Ashika smiling among the trees" loading="lazy"><span>this smile</span></button><figcaption class="cmp">That smile could light up both of our time zones.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:2deg"><img src="img/p0809.jpg" width="1120" height="1400" alt="Ashika posing in a cap" loading="lazy"><span>pose queen</span></button><figcaption class="cmp">You make a cap and one pose look like a magazine cover.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:-1.5deg"><img src="img/p0782.jpg" width="1120" height="1400" alt="Ashika sitting under the trees, looking up" loading="lazy"><span>dreamer</span></button><figcaption class="cmp">Even the trees lean in when you look up like that.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:2.5deg"><img src="img/p0774.jpg" width="1125" height="1400" alt="Ashika reaching for a branch" loading="lazy"><span>main character</span></button><figcaption class="cmp">The whole park was just your background.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:-2deg"><img src="img/temple.jpg" width="933" height="1400" alt="Ashika on the steps in front of the Shore Temple" loading="lazy"><span>Shore Temple</span></button><figcaption class="cmp">Centuries of history in one frame, and you were still the masterpiece.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:1.5deg"><img src="img/p0807.jpg" width="1120" height="1400" alt="Ashika from behind in a cap" loading="lazy"><span>I'd know you anywhere</span></button><figcaption class="cmp">Even from behind, I'd find you in any crowd.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:-2.5deg"><img src="img/p0840.jpg" width="1120" height="1400" alt="Ashika by a rock fountain, looking away" loading="lazy"><span>lost in thought</span></button><figcaption class="cmp">Calm, curious, a little lost in your own world. My favourite version of you.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:2deg"><img src="img/p0838.jpg" width="1120" height="1400" alt="Ashika smiling by the rock fountain" loading="lazy"><span>that look</span></button><figcaption class="cmp">Every angle of you is the right one.</figcaption></figure>
+      <figure class="m"><button class="pol" style="--r:-1.5deg"><img src="img/p0776.jpg" width="1125" height="1400" alt="Ashika smiling under the trees" loading="lazy"><span>again, because I can</span></button><figcaption class="cmp">Every photo of you is my favourite, until I see the next one.</figcaption></figure>
+      <figure class="m wide"><button class="pol" style="--r:1deg"><img src="img/car.jpg" width="1400" height="945" alt="Ashika and Leon smiling together in a car" loading="lazy"><span>us</span></button><figcaption class="cmp">And this one. Just us. My favourite place in the world is the seat next to you.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.quotes{background:rgba(242,184,198,.94);color:var(--deep)}
+.qs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.qs blockquote{margin:0;padding:26px 24px;border-radius:20px;background:var(--blush)}
+.qs blockquote p{font:600 clamp(21px,2.3vw,25px)/1.3 var(--disp);font-style:italic;margin:0 0 12px}
+.qs cite{font-style:normal;font-size:15px;color:#7a1631}
+.qs blockquote.big{background:var(--bur);color:var(--cream)}
+.qs blockquote.big cite{color:var(--rose)}
+</style>
+<section class="band quotes">
+  <div class="wrap">
+    <div class="sec-head"><p class="kick" style="color:#7a1631">Little reminders</p><h2>Things my heart keeps saying</h2></div>
+    <div class="qs">
+      <blockquote class="big"><p>Out of every time zone in the world, my heart only keeps yours.</p><cite>Me, every day</cite></blockquote>
+      <blockquote><p>Home isn't a place. It's your voice on a call at midnight.</p><cite>Me, at midnight</cite></blockquote>
+      <blockquote><p>Some people want to see the world. I just want to see you.</p><cite>Me, looking at flights</cite></blockquote>
+      <blockquote><p>Whatever our souls are made of, his and mine are the same.</p><cite>Emily Brontë</cite></blockquote>
+      <blockquote class="big"><p>How do I love thee? Let me count the ways.</p><cite>Elizabeth Barrett Browning</cite></blockquote>
+      <blockquote><p>Distance is just a test. And I've been studying you for a long time.</p><cite>Vera yarum illa, nan tha</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<style>
+.miss{background:rgba(24,3,9,.55)}
+.miss .wrap{display:grid;gap:36px;align-items:start}
+.miss .intro{font:600 clamp(24px,3vw,32px)/1.3 var(--disp);font-style:italic;color:var(--blush);max-width:28ch}
+.missfig{position:relative;max-width:380px;margin:0 auto}
+.missfig img{width:100%;height:auto;display:block}
+.missfig p{font:600 28px/1.2 var(--hand);color:var(--rose);text-align:center;margin:10px auto 0}
+.ims{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ims li{padding:18px 20px 18px 54px;border-radius:16px;background:rgba(90,15,36,.7);border:1px solid rgba(242,184,198,.18);position:relative}
+.ims li::before{content:"";position:absolute;left:20px;top:24px;width:16px;height:14px;background:var(--gold);clip-path:path('M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z')}
+.meter{margin-top:26px;padding:24px;border-radius:20px;background:var(--bur);overflow:hidden}
+.meter label{display:block;font:600 22px/1.2 var(--disp);font-style:italic;margin-bottom:14px}
+.meter input{width:100%;accent-color:var(--gold);height:44px;font-size:16px}
+.bar{height:14px;border-radius:99px;background:rgba(36,5,14,.7);margin:6px 0 12px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));width:20%;transition:width .25s}
+.meter.boom .bar i{width:150%;animation:shake .35s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#mtxt{margin:0;font-weight:500;min-height:3.2em}
+.clocks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid rgba(242,184,198,.2)}
+.clocks b{display:block;color:var(--rose);font-weight:500;font-size:15px}
+.clocks .t{display:block;font:600 clamp(24px,4vw,36px)/1.1 var(--disp);font-style:italic;white-space:nowrap}
+.clocks small{color:#e7c2cc;font-size:14px}
+.clocks .r{text-align:right}
+.clocks .mid{color:var(--gold);font-size:14px;text-align:center;max-width:8em}
+@media(min-width:900px){.miss .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+</style>
+<section class="band miss" id="miss">
+  <div class="wrap">
+    <div>
+      <p class="kick">The part I don't say enough</p>
+      <h2>I miss you. Like, a lot.</h2>
+      <p class="intro">There are days I want to be at your side so badly, and all I can do is call. Every time I can't be there, I wish I was.</p>
+      <div class="missfig" data-sp="0.05"><img src="img/s_p0807.webp" width="849" height="986" alt="Ashika walking away in a cap" loading="lazy"><p>save me the spot next to you</p></div>
+    </div>
+    <div>
+      <ul class="ims">
+        <li>I miss sitting next to you, not even talking, and it still being the best part of my day.</li>
+        <li>I miss your face when it isn't on a screen.</li>
+        <li>I miss being there on your bad days, holding your hand instead of sending a sticker.</li>
+        <li>I miss walking next to you and pretending I'm not looking at you.</li>
+        <li>I miss saying good night without doing time-zone maths first.</li>
+        <li>I miss you most in the small moments, when something funny happens and you're not there to see it.</li>
+      </ul>
+      <div class="meter" id="meter">
+        <label for="miss-range">How much I miss you (try it)</label>
+        <input type="range" id="miss-range" min="0" max="100" value="20">
+        <div class="bar"><i id="mbar"></i></div>
+        <p id="mtxt" aria-live="polite">A lot.</p>
+      </div>
+      <div class="clocks">
+        <div><b>Dublin, me</b><span class="t" id="tD">--:--</span><small id="dD">&nbsp;</small></div>
+        <div class="mid">5 h 30 min between us</div>
+        <div class="r"><b>Chennai, you</b><span class="t" id="tC">--:--</span><small id="dC">&nbsp;</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.why{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.why li{padding:22px 24px 24px;border-radius:20px;background:rgba(90,15,36,.8);border:1px solid rgba(242,184,198,.22)}
+.why .n{display:block;font:400 40px/1 var(--script);color:var(--gold);margin-bottom:6px}
+.why h3{font-size:clamp(21px,2.3vw,24px);color:var(--cream)}
+.why p{margin:0;color:#f3dde4}
+.why li.big{background:var(--rose);color:var(--deep);border-color:transparent}
+.why li.big h3,.why li.big p{color:var(--deep)}
+.why li.big .n{color:var(--bur)}
+.flip{border:0;padding:0;background:none;cursor:pointer;perspective:900px;min-height:180px;color:inherit;font:inherit;text-align:left}
+.flip .in{position:relative;display:block;height:100%;min-height:180px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:var(--bur);border:1px solid rgba(242,184,198,.25)}
+.flip .f b{font:600 24px/1.2 var(--disp);font-style:italic}
+.lk{width:40px;height:36px;background:var(--gold);clip-path:path('M20 36L3 19A10 10 0 0 1 20 5a10 10 0 0 1 17 14z');position:relative}
+.lk::after{content:"";position:absolute;left:17px;top:13px;width:6px;height:11px;border-radius:3px 3px 1px 1px;background:var(--bur)}
+.flip .f small{color:var(--rose);font-size:14px}
+.flip .b{background:var(--rose);color:var(--deep);transform:rotateY(180deg);font:600 21px/1.3 var(--disp);font-style:italic;justify-content:center}
+</style>
+<section class="band fun" id="fun">
+  <div class="wrap">
+    <div class="sec-head"><p class="kick">Just us</p><h2>Why you're so special to me</h2><p>I'm not great at saying these out loud, so I wrote them down.</p></div>
+    <ol class="why">
+      <li><span class="n" aria-hidden="true">1</span><h3>You heard my side, then gave me yours</h3><p>When I told you I liked you, you hesitated. So I told you my side of the story, you told me yours, and that's where we really began.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>You get my quiet</h3><p>I'm shy and I don't talk a lot. You've always known that, and you never once asked me to be anyone else.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>We never needed rules</h3><p>I know you love me, and you know I love you. That's enough. No forced promises, just us.</p></li>
+      <li class="big"><span class="n" aria-hidden="true">4</span><h3>Those two days</h3><p>I wanted to meet you for so long, and then the dream came true. Two beautiful days, and I loved you more than you could ever imagine.</p></li>
+      <li><span class="n" aria-hidden="true">5</span><h3>You sang Pathavaikum for me</h3><p>February, your voice, that song. I still hear it.</p></li>
+      <li class="big"><span class="n" aria-hidden="true">6</span><h3>17 February 2024</h3><p>The day you proposed to me. One of the most beautiful moments of my life.</p></li>
+      <li><span class="n" aria-hidden="true">7</span><h3>You make me feel special</h3><p>Every minute I was with you, you made me feel like the most special person in the world.</p></li>
+      <li><span class="n" aria-hidden="true">8</span><h3>Cute, naughty, a bit psycho</h3><p>And you know what? You're the perfect psycho for me.</p></li>
+      <li><span class="n" aria-hidden="true">9</span><h3>Our scars fit together</h3><p>We've both been through some hard things. Maybe that's what made us connect, and why we understand each other the way we do.</p></li>
+      <li class="big"><span class="n" aria-hidden="true">10</span><h3>The way you are</h3><p>At the end of the day, I love the way you are. All of it. Every bit.</p></li>
+    </ol>
+    <div hidden>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line one</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">Are you a firewall? Because you've blocked everyone else out of my heart.</span></span></button>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line two</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">Are you two-factor authentication? Without you, I'm not getting in anywhere.</span></span></button>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line three</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">You must be my password. I think about you all day and I'd never share you.</span></span></button>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line four</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">If you were a bug in my code, I'd never fix you.</span></span></button>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line five</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">Is your name Wi-Fi? Because I feel a strong connection, even from 8,615 km away.</span></span></button>
+      <button class="flip"><span class="in"><span class="f"><i class="lk" aria-hidden="true"></i><b>Line six</b><small>Encrypted. Tap to decrypt.</small></span><span class="b">They say Dublin is always rainy. Then why does every day feel sunny when you text me?</span></span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+.cake{background:rgba(242,184,198,.95);color:var(--deep)}
+.cake .wrap{display:grid;gap:20px;align-items:center;grid-template-areas:"h" "c" "a"}
+.cake .h{grid-area:h}.cake svg{grid-area:c;width:min(420px,100%);height:auto;display:block;margin:0 auto;overflow:visible}.cake .a{grid-area:a}
+.candle{cursor:pointer;outline:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.2s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+.candle:nth-child(2n) .flame{animation-delay:-.6s}
+@keyframes fl{from{transform:scale(1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+.candle.out .flame{opacity:0;transform:scale(.2);animation:none}
+.smoke{opacity:0}
+.candle.out .smoke{animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+.candle:focus-visible .hit{stroke:var(--bur);stroke-width:3}
+.wish{font:600 clamp(24px,3.4vw,32px)/1.2 var(--disp);font-style:italic;margin:0}
+.cake .btn:focus-visible{outline-color:var(--bur)}
+@media(min-width:900px){.cake .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"h c" "a c"}.cake .h{align-self:end}.cake .a{align-self:start}}
+</style>
+<section class="band cake" id="wish">
+  <div class="wrap">
+    <div class="h"><p class="kick" style="color:#7a1631">Your turn</p><h2>Make a wish</h2><p>Tap each flame to blow it out. Close your eyes for the last one. Sound on.</p></div>
+    <svg viewBox="0 66 400 312" aria-label="Birthday cake with five candles">
+      <ellipse cx="200" cy="356" rx="178" ry="17" fill="#c97b8e"/>
+      <ellipse cx="200" cy="350" rx="178" ry="17" fill="#fff3ea"/>
+      <rect x="55" y="250" width="290" height="100" rx="14" fill="#fff3ea"/>
+      <rect x="270" y="262" width="75" height="88" rx="10" fill="#3f0a19" opacity=".07"/>
+      <rect x="55" y="306" width="290" height="14" fill="#e8b04a"/>
+      <path d="M55 264Q55 250 69 250H331Q345 250 345 264V272C340 286 330 286 326 274C320 262 310 296 300 280C292 268 282 270 276 284C270 298 258 292 254 276C248 262 236 262 230 282C224 300 212 296 208 278C204 264 192 262 186 284C180 302 166 300 162 280C158 266 146 264 140 282C134 298 122 294 118 278C114 266 102 266 96 286C90 300 78 296 74 280C70 270 60 270 55 278Z" fill="#7a1631"/>
+      <rect x="100" y="185" width="200" height="68" rx="12" fill="#fff3ea"/>
+      <rect x="258" y="198" width="42" height="55" rx="10" fill="#3f0a19" opacity=".07"/>
+      <path d="M100 197Q100 185 112 185H288Q300 185 300 197V203C296 216 286 216 282 206C276 196 268 222 258 210C250 200 242 200 236 214C230 226 218 224 214 210C210 198 198 198 192 214C186 228 174 226 170 210C166 198 156 198 150 214C144 226 132 224 128 210C124 200 112 200 106 212C104 216 100 214 100 210Z" fill="#7a1631"/>
+      <g fill="#e8b04a"><rect x="84" y="330" width="10" height="4" rx="2" transform="rotate(-30 89 332)"/><rect x="130" y="336" width="10" height="4" rx="2" transform="rotate(25 135 338)"/><rect x="178" y="330" width="10" height="4" rx="2" transform="rotate(-15 183 332)"/><rect x="226" y="338" width="10" height="4" rx="2" transform="rotate(40 231 340)"/><rect x="276" y="330" width="10" height="4" rx="2" transform="rotate(-35 281 332)"/><rect x="150" y="232" width="9" height="4" rx="2" transform="rotate(30 154 234)"/><rect x="236" y="236" width="9" height="4" rx="2" transform="rotate(-25 240 238)"/></g>
+      <g id="candles"></g>
+    </svg>
+    <div class="a">
+      <button class="btn dark" id="blowAll">Blow them all out</button>
+      <p class="wish" id="wish-msg" hidden>Wish made. Whatever it is, I hope it comes true. Mine already did: it was you.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.letter .wrap{display:grid;justify-items:center;text-align:center}
+.env{position:relative;width:min(440px,100%);aspect-ratio:1.6;border:0;border-radius:12px;background:var(--rose);cursor:pointer;overflow:hidden;margin-top:12px;box-shadow:0 24px 50px -20px #000}
+.env::before{content:"";position:absolute;inset:0;background:#e79db0;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.flap{position:absolute;inset:0 0 auto 0;height:62%;background:#d9869c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+.env.op .flap{transform:scaleY(-1)}
+.seal{position:absolute;left:50%;top:62%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:var(--bur);color:var(--gold);display:grid;place-items:center;font:400 36px var(--script);box-shadow:inset 0 -4px 0 #3f0a19,0 0 0 3px var(--gold)}
+.lbl{position:absolute;left:0;right:0;bottom:14px;font:500 15px var(--sans);color:var(--deep)}
+.paper{position:relative;text-align:left;background:radial-gradient(ellipse at 50% 45%,#fdf4e6 40%,#f1dfc4 85%,#e3c9a6);color:#3f0a19;max-width:720px;width:100%;padding:clamp(32px,5vw,58px) clamp(48px,9vw,100px);border-radius:4px;rotate:-.6deg;box-shadow:inset 0 0 50px rgba(110,50,20,.22),0 30px 60px -24px #000;font:600 clamp(22px,2.6vw,26px)/1.45 var(--hand);animation:up .9s ease both}
+.paper p{margin:0 0 .8em;max-width:none}
+.paper::before{content:"";position:absolute;inset:10px;border:3px double rgba(122,22,49,.38);border-radius:3px;pointer-events:none}
+.deco{position:absolute;top:30px;bottom:30px;width:clamp(30px,6vw,64px);display:flex;flex-direction:column;align-items:center;justify-content:space-around;pointer-events:none}
+.deco.l{left:14px}.deco.r{right:14px}
+.deco svg{display:block;width:var(--s,18px);height:auto;fill:var(--c,#7a1631);rotate:var(--r,0deg);opacity:.85}
+.lv{font:400 clamp(20px,2.4vw,26px)/1 var(--script);color:#7a1631;writing-mode:vertical-rl;opacity:.8}
+.deco.l .lv{rotate:180deg}
+.stamp{float:right;margin:0 0 12px 14px;width:clamp(64px,10vw,86px);aspect-ratio:.82;background:#fdf4e6;padding:6px;border:2px dashed rgba(122,22,49,.55);rotate:5deg;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;font:500 11px/1.2 var(--sans);color:#7a1631}
+.stamp svg{width:60%;height:auto;fill:#7a1631}
+.paper .sig{font:400 1.6em/1 var(--script);color:var(--bur)}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+</style>
+<section class="band letter" id="letter">
+  <div class="wrap">
+    <p class="kick">Sealed with love</p>
+    <h2>A letter for you</h2>
+    <p>Read this one somewhere quiet.</p>
+    <button class="env" id="env" aria-expanded="false" aria-controls="paper"><span class="flap"></span><span class="seal">A</span><span class="lbl">Tap to open</span></button>
+    <article class="paper" id="paper" hidden>
+      <div class="deco l" aria-hidden="true"><svg viewBox="0 0 16 14" style="--s:20px;--r:-12deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><span class="lv">love</span><svg viewBox="0 0 16 14" style="--s:13px;--c:#e8b04a;--r:10deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><svg viewBox="0 0 16 14" style="--s:24px;--c:#c2405f;--r:-6deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><span class="lv">en chella</span><svg viewBox="0 0 16 14" style="--s:15px;--r:14deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><svg viewBox="0 0 16 14" style="--s:20px;--c:#e8b04a;--r:-10deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg></div>
+      <div class="deco r" aria-hidden="true"><svg viewBox="0 0 16 14" style="--s:15px;--c:#e8b04a;--r:12deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><svg viewBox="0 0 16 14" style="--s:22px;--c:#c2405f;--r:-8deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><span class="lv">forever</span><svg viewBox="0 0 16 14" style="--s:18px;--r:8deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><svg viewBox="0 0 16 14" style="--s:12px;--c:#e8b04a;--r:-14deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg><span class="lv">love</span><svg viewBox="0 0 16 14" style="--s:22px;--r:6deg"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg></div>
+      <span class="stamp" aria-hidden="true"><svg viewBox="0 0 16 14"><path d="M8 14L1.2 7.2A3.8 3.8 0 0 1 8 2.2a3.8 3.8 0 0 1 6.8 5z"/></svg>Dublin to Chennai</span>
+      <p>En anbu Ashika,</p>
+      <p>First of all, wishing you many many more happy returns of the day, chella.</p>
+      <p>Mudhalla, enna manichiko. Un life-la indha special moment-la naan un pakkathula illa, adhu dhaan enakku romba kashtama irukku. Aana kandipa solren, next year un birthday-ku naan un pakkathula dhaan irupen. Idhu en promise.</p>
+      <p>Namakkulla 8,615 km thooram irukku. Aana recent-a, nee en kitta-ye irukra maadhiri dhaan feel aagudhu. Nee enakku kudukura importance irukke, adhu romba romba special.</p>
+      <p>Unakku theriyum, enakku unna evlo pudikum-nu. Unakkum konjam enna pudikum-nu enakku theriyum (romba lite-a dhaan). Aana en feelings-a text-la solla enakku varave varadhu.</p>
+      <p>En aasai ennanaa, full day un pakkathula irukanum. Un kaiya pudichitu ooru suthanum, nalla gossip pesanum, maari maari kalaichikanum, appo appo onnum pesaama oruthar kannu-la oruthar paathutu, onna time spend pannanum. Idhu sooner or later kandipa nadakum.</p>
+      <p>Just imagine pannu: oru free road, nee-um naanum, nalla songs odikittu irukku, window-la mella kaathu, endha plan-um illama appadiye oru long drive. Andha maadhiri oru life dhaan unkooda enakku venum. Onna fall aagi, onna rise aagura oru life.</p>
+            <p>Onnu mattum solren: oru naal, namma rendu perayum pirikura ore distance oru table dhaan irukkum. Adhu mela niraya saapadu, niraya gossip, niraya sirippu. Adhu varaikkum, endha time zone-la irundhaalum naan unnodadhu dhaan.</p>
+      <p>Finally, once again, wishing you many many more happy returns, en chella Ashika.</p>
+      <p>Anbana,<br><span class="sig">Leon</span></p>
+    </article>
+  </div>
+</section>
+
+<style>
+.poem{background:rgba(24,3,9,.55)}
+.poem .wrap{display:grid;gap:10px 48px;align-items:start}
+.verse{font:600 clamp(19px,2.4vw,24px)/1.5 var(--disp);font-style:italic;color:var(--blush)}
+.verse p{margin:0 0 1.1em}
+@media(min-width:900px){.poem .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}}
+</style>
+<section class="band poem">
+  <div class="wrap">
+    <div><p class="kick">A poem for your birthday</p><h2>En azhagi</h2></div>
+    <div class="verse">
+      <p>Naan unna paakkum bodhu, ulagam konjam slow aagudhu.<br>Ella sattham-um adangi, nee mattum dhaan theriyura.</p>
+      <p>Un kannu-la oru amaidhi irukku,<br>adha paatha en kavalai ellam marandhu poyidum.</p>
+      <p>Nee sirikkum bodhu un mugam muzhusum sirikkudhu.<br>Andha sirippu dhaan en favourite view.</p>
+      <p>Makeup venaam, filter venaam.<br>Nee nee-yaa irukradhu dhaan azhagu.</p>
+      
+      
+      
+      
+      <p>Happy birthday, en azhagi.<br>En kannu-la nee eppavum ivlo azhagu dhaan.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ow{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.ow details{background:rgba(90,15,36,.85);border:1px solid rgba(242,184,198,.2);border-radius:16px;overflow:hidden}
+.ow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px;min-height:84px;font:600 21px/1.2 var(--disp);font-style:italic}
+.ow summary::-webkit-details-marker{display:none}
+.ow summary i{flex:none;width:52px;height:36px;border-radius:5px;background:var(--rose);position:relative;overflow:hidden}
+.ow summary i::after{content:"";position:absolute;inset:0;background:#d9869c;clip-path:polygon(0 0,100% 0,50% 62%)}
+.ow details[open] summary i::after{clip-path:polygon(0 0,100% 0,50% 0)}
+.ow details p{margin:0;padding:0 20px 22px;color:#f3dde4}
+.ow details[open]{border-color:var(--gold)}
+</style>
+<section class="band" id="later">
+  <div class="wrap">
+    <div class="sec-head"><p class="kick">For later</p><h2>Open when…</h2><p>For the moments I'm asleep or at work when you need me.</p></div>
+    <div class="ow">
+      <details><summary><i aria-hidden="true"></i>Open when you miss me</summary><p>I miss you too, probably more. Close your eyes for ten seconds: that's about how long it takes before I think of you again. Then call me, whatever time it is here. I mean that.</p></details>
+      <details><summary><i aria-hidden="true"></i>Open when you've had a long day</summary><p>You did enough today. You are enough, every day. Get something sweet, put your feet up, and send me one word about how it went. I'll take it from there.</p></details>
+      <details><summary><i aria-hidden="true"></i>Open when you can't sleep</summary><p>Look out of the window if you can. The moon you're seeing will reach my window in about five and a half hours, so I'll be looking at it after you. Sleep. I'll take the next shift.</p></details>
+      <details><summary><i aria-hidden="true"></i>Open when you need a smile</summary><p>Somewhere in Dublin there's a guy grinning at his phone like an idiot because you texted him. That's me. That's every single time.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.fin{text-align:center;background:linear-gradient(rgba(36,5,14,0),rgba(36,5,14,.8))}
+.fin img{width:min(560px,92%);height:auto;display:block;margin:0 auto 10px}
+.fin .big{font:400 clamp(60px,13vw,120px)/1 var(--script);margin:10px 0 .15em}
+.fin p{margin-inline:auto}
+.fin .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+footer{position:relative;z-index:1;padding:26px 18px 40px;text-align:center;font-size:15px;color:#d9b0bd;background:rgba(36,5,14,.8)}
+</style>
+<section class="band fin">
+  <div class="wrap">
+    <img src="img/s_car.webp" width="972" height="635" alt="Ashika and Leon together" loading="lazy" data-sp="0.04">
+    <p class="big">Happy birthday, love</p>
+    <p>From Dublin, with all of my heart. Today and every day after it, I'm yours.</p>
+    <div class="row"><button class="btn" id="replay">Replay the flight</button><button class="btn ghost" id="totop">Back to the top</button></div>
+  </div>
+</section>
+</main>
+<footer>Separated by distance, but not by my love. For Ashika, from Leon.</footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:90;background:rgba(20,3,8,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:12px}
+#lb[hidden]{display:none}
+#lb .top{display:flex;justify-content:flex-end}
+#lb img{max-width:100%;max-height:100%;margin:auto;display:block;object-fit:contain;border-radius:6px;align-self:center;justify-self:center}
+#lb .ctl{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px}
+#lb p{margin:0;font:600 24px/1 var(--hand);color:var(--rose);min-width:8em;text-align:center}
+#lb button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,243,234,.12);color:var(--cream);font:500 15px var(--sans);cursor:pointer}
+</style>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="top"><button id="lbX">Close</button></div>
+  <img id="lbI" alt="">
+  <div class="ctl"><button id="lbP">Previous</button><p id="lbC"></p><button id="lbN">Next</button></div>
+</div>
+<style>
+#mus{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:25;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(242,184,198,.35);background:rgba(36,5,14,.88);color:var(--blush);font:500 14px var(--sans);cursor:pointer;display:none;align-items:center;gap:10px}
+body.landed #mus:not([hidden]){display:inline-flex}
+#mus .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+#mus .eq i{width:3px;height:100%;border-radius:2px;background:var(--gold);transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+#mus .eq i:nth-child(2){animation-delay:-.4s}#mus .eq i:nth-child(3){animation-delay:-.7s}
+#mus[aria-pressed=false] .eq i{animation:none;transform:scaleY(.3)}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+</style>
+<button id="mus" hidden aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musL">Music on</span></button>
+<canvas id="cf" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const UNLOCK=Date.UTC(2026,11,22,18,30,0); // 00:00 on 23 Dec in Chennai
+const DAYEND=UNLOCK+864e5;
+const preview=location.hash==='#preview';
+const html=document.documentElement,body=document.body,gate=$('#gate');
+
+/* ---------- clocks + gate ---------- */
+const fmt=(tz,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:tz},o));
+const tF={hour:'numeric',minute:'2-digit',hour12:true},dF={weekday:'short',day:'numeric',month:'short'};
+const tDub=fmt('Europe/Dublin',tF),dDub=fmt('Europe/Dublin',dF),tChe=fmt('Asia/Kolkata',tF),dChe=fmt('Asia/Kolkata',dF);
+const pad=n=>String(n).padStart(2,'0');
+let gateLive=true;
+function tick(){
+  const now=new Date(),ms=now.getTime();
+  const a=tDub.format(now),b=tChe.format(now);
+  $('#tD').textContent=a;$('#tC').textContent=b;$('#hD').textContent=a;$('#hC').textContent=b;
+  $('#dD').textContent=dDub.format(now);$('#dC').textContent=dChe.format(now);
+  if(!gateLive)return;
+  const left=UNLOCK-ms;
+  if(left>0&&!preview){
+    gate.dataset.s='wait';const s=Math.floor(left/1000);
+    $('#cdD').textContent=Math.floor(s/86400);$('#cdH').textContent=pad(Math.floor(s%86400/3600));
+    $('#cdM').textContent=pad(Math.floor(s%3600/60));$('#cdS').textContent=pad(s%60);
+    $('#gNow').textContent=b+', '+dChe.format(now);
+  }else{
+    if(gate.dataset.s!=='open'&&ms>DAYEND&&!preview){$('#oT').textContent='This was made for your birthday.';$('#oP').textContent="And it's still all yours. Sound on, your flight is ready."}
+    gate.dataset.s='open';
+  }
+}
+tick();setInterval(tick,1000);
+
+/* ---------- sound ---------- */
+let AC=null;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();return AC}catch(e){return null}}
+const F={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,C6:1046.5,E6:1318.5,G6:1568};
+let FX=null;
+function fx(A){if(FX)return FX;const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.4;
+  const dl=A.createDelay(1);dl.delayTime.value=.34;const fb=A.createGain();fb.gain.value=.34;const wet=A.createGain();wet.gain.value=.38;
+  lp.connect(A.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(A.destination);return FX=lp}
+function notes(seq,beat,vol){const A=ac();if(!A)return;const out=fx(A);let t=A.currentTime+.06;const v=vol||.06;
+  for(const[n,d]of seq){const len=Math.max(1.4,d*beat*3.2);
+    for(const[m,k]of[[1,1],[2,.22]]){const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=F[n]*m;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*k,t+.035);g.gain.exponentialRampToValueAtTime(.0006,t+len*(m===1?1:.6));
+      o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.1)}
+    t+=d*beat}}
+const chime=()=>notes([['C5',.5],['E5',.5],['G5',.5],['C6',1.5]],.22,.055);
+const landing=()=>notes([['G5',.5],['C6',.5],['E6',.5],['G6',2]],.26,.05);
+const song=()=>notes([['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]],.42);
+
+/* ---------- waiting screen: realistic moon, balloons, hearts, talking crocodile ---------- */
+(function(){
+  /* realistic full moon, painted once just after first paint: real near-side seas, craters, Tycho, soft limb */
+  function paintMoon(mc){
+  const S=mc.width,R=S/2-1.5,C=S/2,ctx=mc.getContext('2d'),img=ctx.createImageData(S,S),D=img.data;
+  const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967295};
+  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),e=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+e)*u*v};
+  const fbm=(x,y,o)=>{let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f);f*=2.03;a*=.5}return s};
+  // near-side maria (x right, y down): Procellarum, Imbrium, Serenitatis, Tranquillitatis, Crisium, Fecunditatis, Nectaris, Nubium, Humorum, Frigoris, Vaporum, Cognitum, Insularum
+  const maria=[[-.62,-.3,.16],[-.7,-.05,.17],[-.6,.15,.15],[-.48,-.1,.13],[-.55,.32,.1],[-.78,.2,.1],[-.4,.05,.12],[-.3,-.4,.22],[-.12,-.45,.12],[-.3,-.66,.07],[-.2,-.68,.06],[-.1,-.7,.07],[0,-.7,.06],[.1,-.7,.06],[.2,-.69,.06],[.3,-.66,.06],[.17,-.37,.14],[.02,-.22,.07],[-.25,-.05,.09],[-.1,-.02,.05],[.32,-.12,.15],[.4,0,.1],[.25,-.02,.08],[.66,-.3,.1],[.56,.08,.1],[.6,.22,.08],[.36,.25,.08],[-.2,.32,.13],[-.1,.28,.08],[-.3,.15,.07],[-.5,.33,.09],[.86,.05,.05]];
+  const bright=[[-.13,.63,.028,1],[-.27,-.08,.022,.8],[-.5,-.04,.014,.7],[-.62,-.24,.012,1],[.08,-.05,.01,.5]];
+  let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const cr=[];for(let i=0;i<120;i++){const a=rn()*6.283,r=Math.sqrt(rn())*.96;cr.push([Math.cos(a)*r,Math.sin(a)*r,.006+Math.pow(rn(),2.4)*.035,.4+rn()*.6])}
+  const Lx=-.6,Ly=-.5;
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){
+    const nx=(x+.5-C)/R,ny=(y+.5-C)/R,rr=nx*nx+ny*ny;if(rr>1.01)continue;
+    const nz=Math.sqrt(Math.max(0,1-rr)),q=Math.sqrt(rr);
+    // slight spherical foreshortening of texture near the limb
+    const k=q>0?Math.asin(Math.min(1,q))/(q*1.5708):1,u=nx*k,v=ny*k;
+    let al=.9+(fbm(u*5+10,v*5+10,4)-.5)*.16+(fbm(u*26+3,v*26+3,3)-.5)*.09;
+    const wu=u+(fbm(u*3+90,v*3+90,3)-.5)*.16,wv=v+(fbm(u*3+130,v*3+130,3)-.5)*.16,en=(fbm(u*7+40,v*7+40,4)-.5)*.6;let m=0;
+    for(const[cx,cy,r]of maria){const dx=wu-cx,dy=wv-cy;if(Math.abs(dx)>r*2||Math.abs(dy)>r*2)continue;const dd=Math.sqrt(dx*dx+dy*dy)/(r*1.18)+en;const t=Math.min(1,Math.max(0,(1.15-dd)/.75));m=Math.max(m,t*t*(3-2*t))}
+    m*=.62+.6*fbm(u*9+70,v*9+70,3);
+    al*=1-Math.min(1,m)*.44;
+    // Tycho's ray system, very soft
+    const tx=u+.13,ty=v-.63,td=Math.sqrt(tx*tx+ty*ty),ta=Math.atan2(ty,tx);
+    al+=Math.pow(vn(ta*8+50,.5),6)*Math.exp(-td*2.6)*.22*(1-m*.7);
+    for(const[cx,cy,r,s]of cr){const dx=u-cx,dy=v-cy;if(Math.abs(dx)>r*1.5||Math.abs(dy)>r*1.5)continue;const dd=Math.sqrt(dx*dx+dy*dy)/r;
+      if(dd<1)al-=((dx*Lx+dy*Ly)/r)*.05*s+.02*s;if(dd>.85&&dd<1.35)al+=.05*s*(1-Math.abs(dd-1.05)/.3)}
+    for(const[cx,cy,r,s]of bright){const dx=u-cx,dy=v-cy,dd=Math.sqrt(dx*dx+dy*dy)/r;if(dd<2.6)al+=.2*s*Math.exp(-dd*dd*1.2)}
+    const sh=.8+.2*Math.pow(nz,.5),val=Math.max(0,al*sh),i=(y*S+x)*4;
+    D[i]=Math.min(255,val*252);D[i+1]=Math.min(255,val*246);D[i+2]=Math.min(255,val*232+m*8);
+    D[i+3]=Math.max(0,Math.min(1,(1-q)*R+.5))*255}
+  ctx.putImageData(img,0,0);
+  try{const t=document.createElement('canvas');t.width=t.height=S;const tc=t.getContext('2d');tc.filter='blur('+(S/420).toFixed(2)+'px)';tc.drawImage(mc,0,0);ctx.clearRect(0,0,S,S);ctx.drawImage(t,0,0)}catch(e){}
+}
+
+  /* 3D moon: a full lunar map wrapped on a sphere, lit from one side, spins slowly and can be dragged */
+  let mMoved=0;
+  setTimeout(()=>{
+    const mc=$('#moon'),mwb=$('#moonw'),S=mc.width,R=S/2-1.5,C=S/2,ctx=mc.getContext('2d'),img=ctx.createImageData(S,S),D=img.data;
+    const hash=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967295};
+    const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),e=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+e)*u*v};
+    const fbm=(x,y,o)=>{let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f);f*=2.03;a*=.5}return s};
+    const maria=[[-.62,-.3,.16],[-.7,-.05,.17],[-.6,.15,.15],[-.48,-.1,.13],[-.55,.32,.1],[-.78,.2,.1],[-.4,.05,.12],[-.3,-.4,.22],[-.12,-.45,.12],[-.3,-.66,.07],[-.2,-.68,.06],[-.1,-.7,.07],[0,-.7,.06],[.1,-.7,.06],[.2,-.69,.06],[.3,-.66,.06],[.17,-.37,.14],[.02,-.22,.07],[-.25,-.05,.09],[-.1,-.02,.05],[.32,-.12,.15],[.4,0,.1],[.25,-.02,.08],[.66,-.3,.1],[.56,.08,.1],[.6,.22,.08],[.36,.25,.08],[-.2,.32,.13],[-.1,.28,.08],[-.3,.15,.07],[-.5,.33,.09],[.86,.05,.05]];
+    const s3=(u,v)=>[u,v,Math.sqrt(Math.max(0,1-u*u-v*v))];
+    const bright=[[-.13,.63,.028,1],[-.27,-.08,.022,.8],[-.5,-.04,.014,.7],[-.62,-.24,.012,1],[.08,-.05,.01,.5]].map(([u,v,r,s])=>[...s3(u,v),r,s]);
+    const T=s3(-.13,.63);
+    let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    const cr=[];for(let i=0;i<190;i++){const z=rn()*2-1,a=rn()*6.283,q=Math.sqrt(1-z*z),r=.008+Math.pow(rn(),2.4)*.05;cr.push([q*Math.cos(a),q*Math.sin(a),z,r,.4+rn()*.6,1-(r*1.4)*(r*1.4)/2])}
+    const TW=512,TH=256,AL=new Float32Array(TW*TH),MA=new Float32Array(TW*TH);
+    for(let j=0;j<TH;j++)for(let i=0;i<TW;i++){
+      const lon=(i+.5)/TW*6.2832-3.1416,lat=1.5708-(j+.5)/TH*3.1416,cl=Math.cos(lat),x=cl*Math.sin(lon),y=-Math.sin(lat),z=cl*Math.cos(lon);
+      let al=.9+(fbm(x*5+z*3.3+10,y*5-z*2.1+10,4)-.5)*.16+(fbm(x*26+z*19+3,y*26-z*15+3,3)-.5)*.09,m=0;
+      if(z>0){
+        const wu=x+(fbm(x*3+90,y*3+90,3)-.5)*.16,wv=y+(fbm(x*3+130,y*3+130,3)-.5)*.16,en=(fbm(x*7+40,y*7+40,4)-.5)*.6;
+        for(const[cx,cy,r]of maria){const dx=wu-cx,dy=wv-cy;if(Math.abs(dx)>r*2||Math.abs(dy)>r*2)continue;const dd=Math.sqrt(dx*dx+dy*dy)/(r*1.18)+en;const t=Math.min(1,Math.max(0,(1.15-dd)/.75));m=Math.max(m,t*t*(3-2*t))}
+        m*=(.62+.6*fbm(x*9+70,y*9+70,3))*Math.min(1,z/.22);al*=1-Math.min(1,m)*.44;
+        const tx=x-T[0],ty=y-T[1],td=Math.hypot(tx,ty,z-T[2]);al+=Math.pow(vn(Math.atan2(ty,tx)*8+50,.5),6)*Math.exp(-td*2.6)*.22*(1-m*.7)}
+      for(const[cx,cy,cz,r,s,th]of cr){const dt=x*cx+y*cy+z*cz;if(dt<th)continue;const dd=Math.sqrt(Math.max(0,2-2*dt))/r;if(dd<1)al-=.045*s*(1-dd*.5);if(dd>.85&&dd<1.35)al+=.06*s*(1-Math.abs(dd-1.05)/.3)}
+      for(const[cx,cy,cz,r,s]of bright){const dt=x*cx+y*cy+z*cz;if(dt<.9)continue;const dd=Math.sqrt(Math.max(0,2-2*dt))/r;if(dd<2.6)al+=.2*s*Math.exp(-dd*dd*1.2)}
+      AL[j*TW+i]=al;MA[j*TW+i]=m}
+    let yaw=0,pitch=.08,vY=0,vP=0,drag=null;const Lx=-.34,Ly=-.3,Lz=.89;
+    function draw(){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4,nx=(x+.5-C)/R,ny=(y+.5-C)/R,rr=nx*nx+ny*ny;if(rr>1.02){D[i+3]=0;continue}
+        const q=Math.sqrt(rr),nz=Math.sqrt(Math.max(0,1-rr)),y1=ny*cp+nz*sp,z1=nz*cp-ny*sp,x2=nx*cy-z1*sy,z2=nx*sy+z1*cy;
+        let tu=Math.floor((Math.atan2(x2,z2)+3.1416)/6.2832*TW);if(tu>=TW)tu-=TW;if(tu<0)tu=0;
+        const tv=Math.min(TH-1,Math.floor(Math.acos(Math.max(-1,Math.min(1,-y1)))/3.1416*TH)),k=tv*TW+tu,m=MA[k];
+        const lam=Math.max(0,nx*Lx+ny*Ly+nz*Lz),val=Math.max(0,AL[k]*(.14+.86*Math.pow(lam,.75)*(.86+.14*Math.sqrt(nz))));
+        D[i]=Math.min(255,val*252);D[i+1]=Math.min(255,val*246);D[i+2]=Math.min(255,val*232+m*8);D[i+3]=Math.max(0,Math.min(1,(1-q)*R+.5))*255}
+      ctx.putImageData(img,0,0)}
+    function spin(){if(!mc.isConnected)return;if(!drag){yaw+=vY+(rm?0:.004);pitch+=vP+(.08-pitch)*.01;vY*=.95;vP*=.95}pitch=Math.max(-1.2,Math.min(1.2,pitch));draw();if(!rm)requestAnimationFrame(spin)}
+    spin();
+    mwb.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};mMoved=0;vY=vP=0;mwb.style.cursor='grabbing';try{mwb.setPointerCapture(e.pointerId)}catch(_){}});
+    mwb.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=3/(mwb.offsetWidth||150);drag.x=e.clientX;drag.y=e.clientY;mMoved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*k;pitch-=dy*k;vY=dx*k*.5;vP=-dy*k*.5;if(rm)draw()});
+    const end=()=>{drag=null;mwb.style.cursor=''};mwb.addEventListener('pointerup',end);mwb.addEventListener('pointercancel',end);
+  },40);
+
+  /* bunting */
+  const FC=['#c2405f','#e8b04a','#f2b8c6','#fff3ea','#7a1631'];let bs='<g><path d="M-10 8Q150 58 300 16Q450 58 610 8" fill="none" stroke="#f2b8c6" stroke-width="1.6" opacity=".7"/>';
+  for(let i=0;i<22;i++){const t=(i+.5)/22,seg=t<.5?t*2:(t-.5)*2,x0=t<.5?-10:300,x1=t<.5?300:610,y0=t<.5?8:16,y1=t<.5?16:8,cx=(x0+x1)/2,cyy=58;
+    const x=(1-seg)**2*x0+2*(1-seg)*seg*cx+seg*seg*x1,y=(1-seg)**2*y0+2*(1-seg)*seg*cyy+seg*seg*y1;
+    bs+=`<path d="M${(x-9).toFixed(1)} ${(y-1).toFixed(1)}L${(x+9).toFixed(1)} ${(y-1).toFixed(1)}L${x.toFixed(1)} ${(y+20).toFixed(1)}Z" fill="${FC[i%5]}"/>`}
+  $('#bunt').innerHTML=bs+'</g>';
+
+  /* sounds: soft pop and a tiny croc blip */
+  function pop(){const A=ac();if(!A)return;const n=A.createBufferSource(),b=A.createBuffer(1,A.sampleRate*.08,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+    const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.8;const g=A.createGain();g.gain.value=.12;n.buffer=b;n.connect(f);f.connect(g);g.connect(A.destination);n.start()}
+  function blip(){const A=ac();if(!A)return;const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type='sine';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(880,t+.09);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+.2)}
+
+  /* crocodile */
+  const croc=$('#croc'),bub=$('#bub'),jaw=$('#jaw');
+  const W1=["Ena avasaram? Un bday vara vara wait panu!","Poitu 23 vaa ma, Ashika!","Ena, ulla poi paakanum-nu avalo aasaya? Wait panu maa.","Innum {left} irukku. Konjam porumai, madam!","Leon strict-a sollitaaru: 23 varaikum no entry!","Naan dhaan inga security. Countdown mudiyaama kadhavu thirakadhu.","Romba tap panna kadichiduven… summa dhaan, wait panu!","Moon-a paaru, balloon-a udai, aana ulla mattum poga koodadhu!","Thoongitu vaa ma, kannu muzhichaa 23 aagidum.","Surprise-a spoil panna paakadha, naan paathutu dhaan iruken!"];
+  const W2=["Ippo dhaan correct time! Take off pannu!","Happy birthday, Ashika! Poi enjoy pannu!","Wait panna sonnen la? Worth-a irukum, po po!"];
+  const MOON="Moon-um unakaaga dhaan wait pannudhu. Nee-um wait panu!",POP="Balloon ellam udaichiteenga… aana kadhavu innum thirakadhu!";
+  const left=()=>{const s=Math.max(0,Math.floor((UNLOCK-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} naal ${h} mani`:h?`${h} mani ${m} nimisham`:`${m} nimisham`};
+  let li=0,typing=0,auto=0;
+  function say(t){clearInterval(typing);t=t.replace('{left}',left());bub.classList.add('pop');setTimeout(()=>bub.classList.remove('pop'),180);
+    if(rm){bub.textContent=t;return}let i=0;bub.textContent='';jaw.classList.add('talk');
+    typing=setInterval(()=>{bub.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(typing);jaw.classList.remove('talk')}},26)}
+  const lines=()=>gate.dataset.s==='open'?W2:W1;
+  function next(){const L=lines();li=(li+1)%L.length;say(L[li])}
+  function restart(){clearInterval(auto);auto=setInterval(()=>{if(gate.isConnected)next();else clearInterval(auto)},7000)}
+  say(lines()[0]);restart();
+  let lastS=gate.dataset.s;setInterval(()=>{if(gate.dataset.s!==lastS){lastS=gate.dataset.s;li=0;say(lines()[0]);restart()}},1000);
+  croc.addEventListener('click',()=>{blip();croc.classList.remove('hop');void croc.offsetWidth;croc.classList.add('hop');next();restart()});
+  const pupils=$$('#croc .pupil');
+  gate.addEventListener('pointermove',e=>{const r=croc.getBoundingClientRect();pupils.forEach((p,k)=>{const ex=r.left+r.width*(k?.525:.342),ey=r.top+r.height*(k?.41:.43),dx=e.clientX-ex,dy=e.clientY-ey,d=Math.hypot(dx,dy)||1,m=Math.min(4.5,d/40);p.setAttribute('transform',`translate(${(dx/d*m).toFixed(1)} ${(dy/d*m).toFixed(1)})`)})},{passive:true});
+
+  /* moon tap */
+  const mw=$('#moonw');mw.addEventListener('click',()=>{if(mMoved>8){mMoved=0;return}mw.classList.remove('pulse');void mw.offsetWidth;mw.classList.add('pulse');const r=mw.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14,'s');say(MOON);restart()});
+
+  /* lively background: balloons to pop, hearts, confetti, twinkling stars */
+  const gc=$('#gcv'),g2=gc.getContext('2d');let GW=0,GH=0;
+  function gsize(){const d=Math.min(devicePixelRatio||1,2);GW=gate.clientWidth;GH=gate.clientHeight;gc.width=GW*d;gc.height=GH*d;g2.setTransform(d,0,0,d,0,0)}
+  gsize();addEventListener('resize',gsize);
+  const BC=[['#c2405f','#e9849c'],['#e8b04a','#f6d48e'],['#f2b8c6','#fde6ec'],['#7a1631','#b8395c'],['#fff3ea','#ffffff']];
+  const mkB=any=>{const r=16+Math.random()*12,side=Math.random()<.5;return{x:side?Math.random()*GW*.26:GW*(.74+Math.random()*.26),y:any?GH*(.3+Math.random()*.9):GH+r*2+Math.random()*120,r,vy:-(0.25+Math.random()*.35),ph:Math.random()*6.28,c:BC[Math.floor(Math.random()*BC.length)]}};
+  const balloons=Array.from({length:GW<600?6:9},()=>mkB(true));
+  const hearts=Array.from({length:GW<600?14:22},()=>({x:Math.random()*GW,y:Math.random()*GH,s:4+Math.random()*7,vy:-(0.15+Math.random()*.35),ph:Math.random()*6.28,o:.25+Math.random()*.45,c:Math.random()<.5?'#f2b8c6':'#c2405f'}));
+  const conf=Array.from({length:GW<600?26:40},()=>({x:Math.random()*GW,y:Math.random()*GH,w:3+Math.random()*4,h:6+Math.random()*6,a:Math.random()*6.28,va:(Math.random()-.5)*.08,vy:.3+Math.random()*.5,c:FC[Math.floor(Math.random()*5)]}));
+  const stars=Array.from({length:60},()=>({x:Math.random(),y:Math.random()*.6,r:.4+Math.random()*1.2,t:Math.random()*6.28}));
+  let fx2=[],popped=0,px=-999,py=-999;
+  function burst(x,y,n,k){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1.5+Math.random()*3.5;fx2.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:1,k:k||(Math.random()<.5?'h':'c'),c:FC[i%5],s:4+Math.random()*5})}}
+  gate.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+  gate.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;
+    for(const b of balloons){if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r*1.3){pop();burst(b.x,b.y,18,'c');Object.assign(b,mkB(false));if(++popped===5){say(POP);restart()}return}}
+    burst(e.clientX,e.clientY,10,'h')},{passive:true});
+  function hp(s){g2.beginPath();g2.moveTo(0,s*.35);g2.bezierCurveTo(-s*1.2,-s*.35,-s*.55,-s*1.15,0,-s*.5);g2.bezierCurveTo(s*.55,-s*1.15,s*1.2,-s*.35,0,s*.35);g2.fill()}
+  let tk=0;
+  function gloop(){
+    if(!gate.isConnected)return;
+    g2.clearRect(0,0,GW,GH);tk+=.016;
+    for(const s of stars){g2.globalAlpha=.25+.55*Math.abs(Math.sin(tk*1.3+s.t));g2.fillStyle='#fff3ea';g2.beginPath();g2.arc(s.x*GW,s.y*GH,s.r,0,6.29);g2.fill()}
+    for(const h of hearts){h.y+=h.vy;h.x+=Math.sin(tk+h.ph)*.3;if(px>-900){const dx=h.x-px,dy=h.y-py,d=Math.hypot(dx,dy);if(d<80){h.x+=dx/d*1.6;h.y+=dy/d*1.6}}if(h.y<-20){h.y=GH+20;h.x=Math.random()*GW}
+      g2.save();g2.translate(h.x,h.y);g2.globalAlpha=h.o;g2.fillStyle=h.c;hp(h.s);g2.restore()}
+    for(const c of conf){c.y+=c.vy;c.a+=c.va;c.x+=Math.sin(tk*2+c.a)*.4;if(c.y>GH+10){c.y=-10;c.x=Math.random()*GW}
+      g2.save();g2.translate(c.x,c.y);g2.rotate(c.a);g2.globalAlpha=.75;g2.fillStyle=c.c;g2.fillRect(-c.w/2,-c.h/2,c.w,c.h*Math.abs(Math.cos(c.a*1.7)));g2.restore()}
+    for(const b of balloons){b.y+=b.vy;b.ph+=.02;const sx=b.x+Math.sin(b.ph)*6;if(b.y<-b.r*3)Object.assign(b,mkB(false));
+      g2.globalAlpha=.9;g2.strokeStyle='rgba(255,243,234,.45)';g2.lineWidth=1;g2.beginPath();g2.moveTo(sx,b.y+b.r*1.15);g2.bezierCurveTo(sx-8,b.y+b.r*2,sx+8,b.y+b.r*2.6,sx,b.y+b.r*3.4);g2.stroke();
+      const gr=g2.createRadialGradient(sx-b.r*.35,b.y-b.r*.45,b.r*.1,sx,b.y,b.r*1.2);gr.addColorStop(0,b.c[1]);gr.addColorStop(1,b.c[0]);g2.fillStyle=gr;
+      g2.beginPath();g2.ellipse(sx,b.y,b.r,b.r*1.18,0,0,6.29);g2.fill();g2.beginPath();g2.moveTo(sx-4,b.y+b.r*1.22);g2.lineTo(sx+4,b.y+b.r*1.22);g2.lineTo(sx,b.y+b.r*1.1);g2.fill();
+      g2.globalAlpha=.55;g2.fillStyle='#fff';g2.beginPath();g2.ellipse(sx-b.r*.38,b.y-b.r*.45,b.r*.16,b.r*.28,-.5,0,6.29);g2.fill()}
+    fx2=fx2.filter(f=>f.life>0);
+    for(const f of fx2){f.x+=f.vx;f.y+=f.vy;f.vy+=.08;f.life-=.02;g2.save();g2.translate(f.x,f.y);g2.globalAlpha=Math.max(0,f.life);g2.fillStyle=f.k==='s'?'#fff1d9':f.c;
+      if(f.k==='h')hp(f.s);else if(f.k==='s'){g2.beginPath();g2.arc(0,0,f.s*.35,0,6.29);g2.fill()}else{g2.rotate(f.life*8);g2.fillRect(-f.s/2,-f.s/4,f.s,f.s/2)}g2.restore()}
+    g2.globalAlpha=1;
+    if(!rm)requestAnimationFrame(gloop);
+  }
+  gloop();
+
+  /* birthday loading bar: last 7 days before midnight */
+  const ST=UNLOCK-7*864e5;function lb(){if(!gate.isConnected)return;const p=Math.max(0,Math.min(1,(Date.now()-ST)/(UNLOCK-ST)));const v=(preview||p>=1)?100:Math.floor(p*100);$('#lpct').textContent=v+'%';$('#lbar').style.width=v+'%'}
+  lb();setInterval(lb,5000);
+})();
+
+/* ---------- confetti ---------- */
+const cv=$('#cf'),cx=cv.getContext('2d');let P=[],craf=0;
+const COLS=['#e8b04a','#f2b8c6','#fff3ea','#c2405f','#f9dde3'];
+function confetti(n){if(rm)return;const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;
+  for(let i=0;i<n;i++)P.push({x:cv.width*(.15+Math.random()*.7),y:-20*d-Math.random()*cv.height*.3,vx:(Math.random()-.5)*6*d,vy:(Math.random()*3+2)*d,w:(Math.random()*7+5)*d,h:(Math.random()*4+3)*d,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:COLS[i%COLS.length]});
+  if(!craf)craf=requestAnimationFrame(cstep)}
+function cstep(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.y<cv.height+40);
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.99;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  craf=P.length?requestAnimationFrame(cstep):0;if(!craf)cx.clearRect(0,0,cv.width,cv.height)}
+
+/* ---------- background music: starts at take-off, loops without a gap, kept soft ---------- */
+const MUSIC={src:'audio/bgm.mp3',vol:.18,loopStart:.5,loopEnd:169.3}; // Rathinamo, starting at 1:39; the loop point is the same moment of the song, so it never cuts
+let mBuf=null,mSrc=null,mGain=null,mOn=true,mWant=false;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+fetch(MUSIC.src).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(ab=>new Promise((res,rej)=>{const A=ac();if(!A)return rej();A.decodeAudioData(ab,res,rej)})).then(b=>{mBuf=b;$('#mus').hidden=false;if(mWant)mStart()}).catch(()=>{ // opened straight from the folder (file://): fall back to a plain looping audio element
+  mEl=new Audio(MUSIC.src);mEl.loop=true;mEl.preload='auto';mEl.addEventListener('canplay',()=>{$('#mus').hidden=false},{once:true});if(mWant)mStart()});
+let mEl=null,mElOn=false;
+function mFade(to){if(!mEl)return;const from=mEl.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/1200);mEl.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(st)};st()}
+function mStart(){mWant=true;if(!mBuf&&mEl){if(!mElOn){mElOn=true;try{mEl.currentTime=MUSIC.loopStart}catch(e){}mEl.volume=0;mEl.play().then(()=>mFade(mOn?MUSIC.vol:0)).catch(()=>{mElOn=false})}return}const A=ac();if(!A||!mBuf||mSrc)return;
+  mGain=A.createGain();mGain.gain.setValueAtTime(0,A.currentTime);mGain.connect(A.destination);
+  mSrc=A.createBufferSource();mSrc.buffer=mBuf;mSrc.loop=true;
+  if(MUSIC.loopEnd){mSrc.loopStart=MUSIC.loopStart;mSrc.loopEnd=MUSIC.loopEnd}
+  mSrc.connect(mGain);mSrc.start(0,MUSIC.loopStart||0);
+  mGain.gain.linearRampToValueAtTime(mOn?MUSIC.vol:0,A.currentTime+1.5)}
+$('#mus').addEventListener('click',()=>{const A=ac();mOn=!mOn;$('#mus').setAttribute('aria-pressed',mOn);$('#musL').textContent=mOn?'Music on':'Music off';
+  if(mEl&&!mBuf){if(!mElOn){if(mOn)mStart()}else mFade(mOn?MUSIC.vol:0);return}
+  if(!mSrc){if(mOn)mStart();return}const t=A.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(mOn?MUSIC.vol:0,t+.8)});
+document.addEventListener('visibilitychange',()=>{if(mEl&&mElOn){document.hidden?mEl.pause():mEl.play().catch(()=>{})}if(!AC||!mSrc)return;document.hidden?AC.suspend():AC.resume()});
+
+/* ---------- flight ---------- */
+const PLANE='M22 0C22-2.2 19-3 16-3H4L-6-18h-5l6 15h-10l-5-6h-3l3 7.5v3L-23 9h3l5-6h10l-6 15h5L4 3h12c3 0 6-.8 6-3z';
+const HEART='M0 6L-6.8-.8A3.9 3.9 0 0 1 0-5.6a3.9 3.9 0 0 1 6.8 4.8z';
+let flying=false;
+function flight(done){
+  if(flying)return;flying=true;
+  const fl=$('#flight'),sv=$('#fsvg'),cap=$('#cap');
+  fl.hidden=false;fl.classList.remove('out');html.classList.add('locked');
+  const W=innerWidth,H=innerHeight,port=H>W*1.1;
+  const A=port?[W*.22,H*.2]:[W*.14,H*.36],B=port?[W*.72,H*.5]:[W*.86,H*.62],C=port?[W*1.04,H*.12]:[W*.5,-H*.12];
+  let st='';for(let i=0;i<90;i++){const x=Math.random()*W,y=Math.random()*H*.8,r=Math.random()*1.3+.3;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff3ea" opacity="${(Math.random()*.6+.25).toFixed(2)}"/>`}
+  const pin=(p,name,id,anchor)=>`<g class="pin"><circle cx="${p[0]}" cy="${p[1]}" r="18" fill="#e8b04a" opacity=".18"/><circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#e8b04a"/><text x="${p[0]}" y="${p[1]+40}" text-anchor="${anchor}" fill="#fff3ea" font-size="${port?18:20}" font-weight="700">${name}</text><text id="${id}" x="${p[0]}" y="${p[1]+62}" text-anchor="${anchor}" fill="#f2b8c6" font-size="15"></text></g>`;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sv.innerHTML=`<defs><radialGradient id="hz" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#c2405f" stop-opacity=".55"/><stop offset="1" stop-color="#c2405f" stop-opacity="0"/></radialGradient></defs>${st}
+    <circle cx="${W*.82}" cy="${H*.14}" r="${Math.min(W,H)*.05}" fill="#fff1e2"/>
+    <ellipse cx="${W/2}" cy="${H*1.55}" rx="${W*1.2}" ry="${H*.75}" fill="#2a0610"/>
+    <ellipse cx="${W/2}" cy="${H*.82}" rx="${W*.9}" ry="${H*.2}" fill="url(#hz)"/>
+    <path id="rt" d="M${A} Q${C} ${B}" fill="none" stroke="#f2b8c6" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".55"/>
+    <path id="tr" d="M${A} Q${C} ${B}" fill="none" stroke="#e8b04a" stroke-width="3" stroke-linecap="round"/>
+    ${pin(A,'Dublin','fT1',port?'start':'middle')}${pin(B,'Chennai','fT2',port?'end':'middle')}
+    <g transform="translate(${B})"><g id="hrt" style="transform:scale(0);transform-box:fill-box;transform-origin:center"><path d="${HEART}" fill="#e8b04a" transform="translate(0 -6) scale(3.6)"/></g></g>
+    <g id="pl"><path d="${PLANE}" fill="#fff3ea" stroke="#e8b04a" stroke-width="1" transform="scale(${port?1.3:1.6})"/></g>`;
+  const now=new Date();$('#fT1').textContent=tDub.format(now);$('#fT2').textContent=tChe.format(now);
+  const rt=$('#rt'),tr=$('#tr'),pl=$('#pl'),L=rt.getTotalLength();
+  tr.style.strokeDasharray=L;tr.style.strokeDashoffset=L;
+  const caps=[[300,''],[2100,'8,615 km between us…'],[4100,'5 hours 30 minutes ahead of me…'],[6000,'but my heart always lands with you.']];
+  caps[0][1]=`From Dublin, ${tDub.format(now)}`;
+  let shown=-1,t0=performance.now(),raf=0,ended=false;
+  const DUR=rm?0:7000,DEL=600;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function say(txt,big){cap.classList.add('hide');setTimeout(()=>{cap.textContent=txt;cap.classList.toggle('big',!!big);cap.classList.remove('hide')},260)}
+  function frame(ts){
+    const e=ts-t0;
+    for(let i=caps.length-1;i>=0;i--){if(e>=caps[i][0]){if(shown<i){shown=i;say(caps[i][1])}break}}
+    const t=DUR?Math.min(Math.max((e-DEL)/DUR,0),1):1,p=ease(t),d=L*p;
+    const a=rt.getPointAtLength(d),b=rt.getPointAtLength(Math.min(d+1,L)),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    const sc=1+Math.sin(p*Math.PI)*.35;
+    pl.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${t<1?ang:ang}) scale(${sc})`);
+    tr.style.strokeDashoffset=L-d;
+    if(t>=1&&!ended){land();return}
+    raf=requestAnimationFrame(frame);
+  }
+  function land(){ended=true;cancelAnimationFrame(raf);
+    const h=$('#hrt');h.style.transition='transform .9s cubic-bezier(.3,1.7,.5,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.transform='scale(1)'}));
+    pl.style.transition='opacity .6s';pl.style.opacity='0';
+    say('Happy birthday, Ashika',true);landing();confetti(140);
+    setTimeout(finish,rm?600:2600)}
+  function finish(){if(!flying)return;fl.classList.add('out');html.classList.remove('locked');body.classList.add('landed');$('#nav').classList.add('on');
+    setTimeout(()=>{fl.hidden=true;flying=false;cap.className='hide';cap.textContent='';done&&done()},1000)}
+  $('#skip').onclick=()=>{if(!ended){ended=true;cancelAnimationFrame(raf);finish()}else finish()};
+  raf=requestAnimationFrame(frame);
+}
+$('#enter').addEventListener('click',()=>{gateLive=false;chime();mStart();gate.classList.add('gone');setTimeout(()=>gate.remove(),900);flight()});
+$('#replay').addEventListener('click',()=>{ac();flight()});
+$('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:rm?'auto':'smooth'}));
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.go);t&&t.scrollIntoView({behavior:rm?'auto':'smooth'})}));
+
+/* ---------- interactive background: petals react to scroll + touch ---------- */
+const bg=$('#bg'),g=bg.getContext('2d');let BW=0,BH=0;
+const PC=['#f2b8c6','#f9dde3','#c2405f','#e89aac','#d96a85'];
+function size(){const d=Math.min(devicePixelRatio||1,2);BW=innerWidth;BH=innerHeight;bg.width=BW*d;bg.height=BH*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+function mk(any){const z=Math.random()*.8+.35,r=Math.random();return{x:Math.random()*BW,y:any?Math.random()*BH:-30,z,s:(Math.random()*5+5)*z,a:Math.random()*6.28,va:(Math.random()-.5)*.03,vx:(Math.random()-.5)*.3,vy:(Math.random()*.4+.2)*z,k:r<.14?'h':r<.38?'s':'p',c:PC[Math.floor(Math.random()*PC.length)],o:Math.random()*.45+.35,tw:Math.random()*6.28,px:0,py:0,life:0}}
+const parts=Array.from({length:innerWidth<600?38:64},()=>mk(true));let bursts=[];
+let lastY=scrollY,sv=0,mx=-999,my=-999;
+addEventListener('scroll',()=>{sv+=scrollY-lastY;lastY=scrollY},{passive:true});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerleave',()=>{mx=my=-999});
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,summary,.pol,#lb,#gate,#flight'))return;
+  for(let i=0;i<9;i++){const an=Math.random()*6.28,sp=Math.random()*3+1.5;bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1.5,s:Math.random()*5+6,life:1,c:PC[i%PC.length]})}},{passive:true});
+function petal(s){g.beginPath();g.moveTo(0,-s);g.bezierCurveTo(s*.95,-s*.55,s*.7,s*.75,0,s);g.bezierCurveTo(-s*.7,s*.75,-s*.95,-s*.55,0,-s);g.fill()}
+function heart(s){const k=s/7;g.beginPath();g.moveTo(0,6*k);g.bezierCurveTo(-9*k,0,-7*k,-8*k,0,-4*k);g.bezierCurveTo(7*k,-8*k,9*k,0,0,6*k);g.fill()}
+const stops=[[0,[74,12,30]],[.3,[96,16,40]],[.55,[62,9,24]],[.8,[84,14,36]],[1,[40,6,16]]];
+function bgcol(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));
+  let i=0;while(i<stops.length-2&&p>stops[i+1][0])i++;const[a,ca]=stops[i],[b,cb]=stops[i+1],k=(p-a)/(b-a);
+  body.style.backgroundColor=`rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*k)).join(',')})`}
+const pars=$$('[data-sp]');
+function parallax(){const vh=innerHeight;for(const el of pars){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;el.style.transform=`translateY(${((r.top+r.height/2-vh/2)*parseFloat(el.dataset.sp)).toFixed(1)}px)`}}
+let tick2=0;
+function loop(){
+  g.clearRect(0,0,BW,BH);
+  const push=sv*.28;sv*=.86;
+  for(const p of parts){
+    p.y+=p.vy-push*p.z;p.x+=p.vx+Math.sin((p.y+p.tw*50)/80)*.25*p.z;p.a+=p.va+push*.004;
+    if(mx>-900){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<9000){const f=(9000-d2)/9000*2.2;const d=Math.sqrt(d2)||1;p.px+=dx/d*f;p.py+=dy/d*f}}
+    p.x+=p.px;p.y+=p.py;p.px*=.9;p.py*=.9;
+    if(p.y>BH+30){Object.assign(p,mk(false));p.y=-20}
+    if(p.y<-40){Object.assign(p,mk(false));p.y=BH+20}
+    if(p.x<-30)p.x=BW+20;if(p.x>BW+30)p.x=-20;
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);
+    if(p.k==='s'){p.tw+=.05;g.globalAlpha=(.4+.6*Math.abs(Math.sin(p.tw)))*.9;g.fillStyle='#e8b04a';g.beginPath();g.arc(0,0,1.3+p.z*1.4,0,6.29);g.fill()}
+    else{g.globalAlpha=p.o;g.fillStyle=p.k==='h'?'#e8b04a':p.c;p.k==='h'?heart(p.s*.9):petal(p.s)}
+    g.restore();
+  }
+  bursts=bursts.filter(b=>b.life>0);
+  for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.vy+=.06;b.life-=.018;g.save();g.translate(b.x,b.y);g.globalAlpha=Math.max(b.life,0);g.fillStyle=b.c;heart(b.s);g.restore()}
+  if(++tick2%2===0){bgcol();parallax()}
+  if(!rm)requestAnimationFrame(loop);
+}
+loop();
+if(rm){addEventListener('scroll',()=>{bgcol();loop()},{passive:true})}
+
+/* ---------- lightbox ---------- */
+const pols=$$('.pol'),lb=$('#lb'),lbI=$('#lbI'),lbC=$('#lbC');let li=0;
+function show(i){li=(i+pols.length)%pols.length;const im=pols[li].querySelector('img');lbI.src=im.src;lbI.alt=im.alt;lbC.textContent=pols[li].querySelector('span').textContent}
+pols.forEach((p,i)=>p.addEventListener('click',()=>{show(i);lb.hidden=false;html.classList.add('locked');$('#lbX').focus()}));
+const close=()=>{lb.hidden=true;html.classList.remove('locked');pols[li].focus()};
+$('#lbX').onclick=close;$('#lbP').onclick=()=>show(li-1);$('#lbN').onclick=()=>show(li+1);
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+
+/* ---------- miss meter ---------- */
+const mr=$('#miss-range'),mb=$('#mbar'),mt=$('#mtxt'),me=$('#meter');
+function meter(){const v=+mr.value;mb.style.width=v+'%';me.classList.toggle('boom',v>=95);
+  mt.textContent=v<25?'A lot.':v<50?'A lot, a lot.':v<75?'More than Dublin has rainy days.':v<95?'More than every kilometre between us.':'Overflow error: missing you is too big to measure.'}
+mr.addEventListener('input',meter);meter();
+
+/* ---------- pickup cards ---------- */
+$$('.flip').forEach(f=>f.addEventListener('click',()=>{f.classList.toggle('on')}));
+
+/* ---------- cake ---------- */
+const one=i=>`<g class="candle" role="button" tabindex="0" aria-label="Blow out candle ${i+1}" transform="translate(${112+i*44} 0)"><rect x="-6" y="125" width="12" height="62" rx="3" fill="#fff3ea"/><rect x="-6" y="142" width="12" height="5" fill="#c2405f"/><rect x="-6" y="162" width="12" height="5" fill="#c2405f"/><line y1="117" y2="126" stroke="#3f0a19" stroke-width="2"/><g class="flame"><path d="M0 82C8 95 10 105 0 114C-10 105-8 95 0 82Z" fill="#e8b04a"/><path d="M0 96C4 101 5 107 0 112C-5 107-4 101 0 96Z" fill="#fff3ea"/></g><path class="smoke" d="M0 114C-6 104 6 96 0 86C-6 76 6 68 0 58" stroke="#7a1631" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="hit" cy="104" r="22" fill="transparent"/></g>`;
+$('#candles').innerHTML=[0,1,2,3,4].map(one).join('');
+const cs=$$('.candle');let out=0,sung=false;
+function blow(c){if(c.classList.contains('out'))return;c.classList.add('out');c.setAttribute('aria-label','Candle blown out');out++;
+  if(out===cs.length&&!sung){sung=true;$('#wish-msg').hidden=false;$('#blowAll').hidden=true;confetti(180)}}
+cs.forEach(c=>{c.addEventListener('click',()=>{ac();blow(c)});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ac();blow(c)}})});
+$('#blowAll').addEventListener('click',()=>{ac();cs.forEach((c,i)=>setTimeout(()=>blow(c),rm?0:i*140))});
+
+/* ---------- letter ---------- */
+$('#env').addEventListener('click',e=>{const b=e.currentTarget;b.classList.add('op');b.setAttribute('aria-expanded','true');chime();
+  setTimeout(()=>{b.hidden=true;$('#paper').hidden=false;$('#paper').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},rm?0:550)});
+}
+</script>
+</body>
+</html>
